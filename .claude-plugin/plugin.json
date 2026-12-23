@@ -1,11 +1,23 @@
 {
   "name": "whats-it-called",
   "displayName": "What's It Called",
-  "version": "0.1.0",
-  "description": "Finds the established term for what you can describe but not name, sharpens prompts around it, and keeps a glossary of what you learn.",
-  "author": { "name": "Lee", "url": "https://github.com/LPX-E5BD8" },
+  "version": "0.2.0",
+  "description": "Shows you what you don't know you don't know about your own request: the known name, the wrong assumption, the existing solution, the hidden trap. Keeps a glossary of what you learn.",
+  "author": {
+    "name": "Lee",
+    "url": "https://github.com/LPX-E5BD8"
+  },
   "homepage": "https://github.com/LPX-E5BD8/whats-it-called",
   "repository": "https://github.com/LPX-E5BD8/whats-it-called",
   "license": "MIT",
-  "keywords": ["prompt", "terminology", "glossary", "reverse-dictionary", "vocabulary", "learning"]
+  "keywords": [
+    "unknown-unknowns",
+    "blind-spots",
+    "prompt",
+    "terminology",
+    "glossary",
+    "reverse-dictionary",
+    "vocabulary",
+    "learning"
+  ]
 }

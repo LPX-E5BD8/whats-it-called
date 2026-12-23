@@ -1,12 +1,15 @@
 {
   "name": "whats-it-called",
-  "description": "Find the right word, sharpen the prompt, keep the glossary.",
-  "owner": { "name": "Lee", "url": "https://github.com/LPX-E5BD8" },
+  "description": "Find what you don't know you don't know, and the word for it.",
+  "owner": {
+    "name": "Lee",
+    "url": "https://github.com/LPX-E5BD8"
+  },
   "plugins": [
     {
       "name": "whats-it-called",
       "source": "./",
-      "description": "Finds the established term for what you can describe but not name, sharpens prompts around it, and keeps a glossary of what you learn."
+      "description": "Shows you what you don't know you don't know about your own request: the known name, the wrong assumption, the existing solution, the hidden trap. Keeps a glossary of what you learn."
     }
   ]
 }

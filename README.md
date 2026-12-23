@@ -2,28 +2,37 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-You can describe it, but you don't know what it's called. This agent skill finds the word, puts it into your prompt, and saves it to your own glossary.
+You don't know what you don't know. Give this agent skill an ordinary request, and it shows you what is hiding in it: the word you were missing, the assumption that doesn't hold, the solution that already exists, the trap you couldn't have asked about.
 
 ## Why
 
-Nobody knows the vocabulary of every field. When you lack the word, you describe the thing by its shape or behaviour, and the description fits several things at once. The established term points straight at what is already known about it, including tools that already exist.
+You can't ask about something you don't know exists. These gaps are called unknown unknowns, and from the inside a request that has one looks perfectly normal. Information science has a related idea, Belkin's [anomalous state of knowledge](https://en.wikipedia.org/wiki/Nicholas_J._Belkin): people often can't specify what they need, because the gap is in the very knowledge they would need to describe it.
 
-The wrong term is worse than a long description, because it makes a mistaken idea look precise. So this skill aims for less ambiguity, not shorter prompts.
+So this skill doesn't wait for you to say you are unsure. You describe what you want as usual, and it looks for the gaps.
 
-## What it does
+## What it looks for
 
-- **Names it.** Gives one to three candidate terms, with what separates them.
-- **Checks the premise.** Points out claims in your prompt that don't hold, and terms that don't match what you describe.
-- **Rewrites the prompt.** Uses the term and keeps the limits, numbers and exclusions you stated. If your prompt is already clear, it should say so and leave it alone.
-- **Keeps a glossary.** Saves the terms you confirm, in your own words, so you can review them later.
+| In your request | What you learn |
+|---|---|
+| A long description of something | It has a name: this is A |
+| A term or belief that is a little off | What you call X is really B |
+| A method, when the goal is something else | The usual way to reach that goal |
+| Something you are about to build | It already exists |
+| A trap, or a decision you didn't notice making | What goes wrong and when |
 
-It is not tied to one field: software, design, film, statistics and everyday objects are all fair game. If there is no established term, it should say so instead of inventing one.
+It is told to report only what would change what you do, and to say so when it finds nothing. If a finding changes the direction of the work, it asks before going ahead.
+
+It also names things on request, sharpens prompts while keeping your limits and numbers, and saves the terms you confirm to a glossary you can review later.
 
 ## Example
 
-> I need a glass container shaped like a barrel, with a bottom, that holds water or other liquids.
+> I want to train a model to remember our 200 internal documents so employees can ask it questions. The documents change every week. List the training steps.
 
-"Cup" is the obvious guess, but a tumbler, a beaker, a jar and a vase all fit. The missing fact is what it is for, so the skill should ask instead of silently picking one.
+In a trial run, the skill pointed out three things:
+
+- This doesn't call for training. It calls for **retrieval-augmented generation (RAG)**, which looks up the relevant passages for each question, so weekly changes don't mean retraining.
+- Ready-made products for this already exist.
+- "Employees can ask" assumes everyone may see every document. If not, retrieval has to respect permissions.
 
 ## Install
 
@@ -42,8 +51,17 @@ claude plugin install whats-it-called@whats-it-called
 
 ## Use
 
-Ask in your own words:
+Call the skill and state your request as you normally would. You don't need to say what you are unsure about:
 
+```text
+/whats-it-called Write a script that copies our live SQLite file to a backup folder every night.
+```
+
+In Claude Code, the plugin version is `/whats-it-called:whats-it-called`. In other agents, mention the skill by name.
+
+You can also ask directly:
+
+- "What am I missing here?"
 - "What is it called when the next scene's sound starts before the picture changes?"
 - "Sharpen this prompt: ..."
 - "Save that to my glossary."
@@ -59,7 +77,7 @@ The skill is a single instruction file. It contains no scripts, hooks or servers
 
 ## Status
 
-Version 0.1.0. It has not yet been measured against an agent without the skill, so treat it as an early release. If it gives you a wrong term, please [open an issue](https://github.com/LPX-E5BD8/whats-it-called/issues) with your description and the word you expected.
+Version 0.2.0. It has not yet been measured against an agent without the skill, so treat it as an early release. A clean result means it found nothing, not that nothing is there. If it misses something or gets it wrong, please [open an issue](https://github.com/LPX-E5BD8/whats-it-called/issues) with your request and what you expected.
 
 ## License
 

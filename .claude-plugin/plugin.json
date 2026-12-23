@@ -1,0 +1,11 @@
+{
+  "name": "whats-it-called",
+  "displayName": "What's It Called",
+  "version": "0.1.0",
+  "description": "Finds the established term for what you can describe but not name, sharpens prompts around it, and keeps a glossary of what you learn.",
+  "author": { "name": "Lee", "url": "https://github.com/LPX-E5BD8" },
+  "homepage": "https://github.com/LPX-E5BD8/whats-it-called",
+  "repository": "https://github.com/LPX-E5BD8/whats-it-called",
+  "license": "MIT",
+  "keywords": ["prompt", "terminology", "glossary", "reverse-dictionary", "vocabulary", "learning"]
+}

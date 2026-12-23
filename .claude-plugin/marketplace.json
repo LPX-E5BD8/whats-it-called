@@ -1,0 +1,12 @@
+{
+  "name": "whats-it-called",
+  "description": "Find the right word, sharpen the prompt, keep the glossary.",
+  "owner": { "name": "Lee", "url": "https://github.com/LPX-E5BD8" },
+  "plugins": [
+    {
+      "name": "whats-it-called",
+      "source": "./",
+      "description": "Finds the established term for what you can describe but not name, sharpens prompts around it, and keeps a glossary of what you learn."
+    }
+  ]
+}
